@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CalculadoraFactura } from '@/components/CalculadoraFactura';
 import { JsonLd } from '@/components/JsonLd';
 import { TarjetaNoud } from '@/components/TarjetaNoud';
@@ -55,8 +56,12 @@ export default function CalculadoraIvaPage() {
       <CalculadoraFactura />
 
       <p className="mt-3 text-xs text-text-soft">
-        Cálculo informativo para personas físicas residentes en México. No cubre casos especiales como plataformas
-        digitales, comisionistas o exportación de servicios. Valida tu caso con un contador.
+        Cálculo informativo para personas físicas residentes en México. No cubre casos especiales como comisionistas o
+        exportación de servicios. Si cobras por apps como Uber o Airbnb, usa la{' '}
+        <Link href="/calculadora-declaracion-mensual" className="underline underline-offset-2">
+          calculadora de plataformas
+        </Link>
+        . Valida tu caso con un contador.
       </p>
 
       <TarjetaNoud

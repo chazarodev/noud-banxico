@@ -204,6 +204,16 @@ export default async function Portada() {
             <p className="mt-3 text-sm font-medium text-brand-ink">Calcular mi factura →</p>
           </Link>
           <Link
+            href="/calculadora-declaracion-mensual"
+            className="rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-border-strong hover:shadow-md"
+          >
+            <p className="font-semibold text-text">Declaración mensual: RESICO y apps</p>
+            <p className="mt-1 text-sm text-text-soft">
+              Cuánto ISR e IVA pagas el día 17 si estás en RESICO o cobras por Uber, DiDi, Airbnb o Mercado Libre.
+            </p>
+            <p className="mt-3 text-sm font-medium text-brand-ink">Calcular mi declaración →</p>
+          </Link>
+          <Link
             href="/calculadora-actualizacion-recargos"
             className="rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-border-strong hover:shadow-md"
           >
