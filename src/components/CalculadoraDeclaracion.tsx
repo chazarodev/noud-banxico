@@ -66,6 +66,9 @@ export function CalculadoraDeclaracion() {
   // Plataformas
   const [porTipo, setPorTipo] = useState<Record<TipoPlataforma, string>>({ transporte: '15000', hospedaje: '0', ventas: '0' });
   const [conRfc, setConRfc] = useState(true);
+  // En las apps, lo que ve el conductor o vendedor casi siempre ya incluye IVA.
+  const [incluyenIva, setIncluyenIva] = useState(true);
+  const sinIva = (t: string) => (incluyenIva ? Math.round((num(t) / 1.16) * 100) / 100 : num(t));
   const [definitivo, setDefinitivo] = useState(false);
   const [ivaGastosP, setIvaGastosP] = useState('0');
 
@@ -80,13 +83,14 @@ export function CalculadoraDeclaracion() {
     () =>
       regimen === 'plataformas'
         ? calcularPlataformas({
-            ingresos: { transporte: num(porTipo.transporte), hospedaje: num(porTipo.hospedaje), ventas: num(porTipo.ventas) },
+            ingresos: { transporte: sinIva(porTipo.transporte), hospedaje: sinIva(porTipo.hospedaje), ventas: sinIva(porTipo.ventas) },
             conRfc,
             definitivo,
             ivaGastos: num(ivaGastosP),
           })
         : null,
-    [regimen, porTipo, conRfc, definitivo, ivaGastosP],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sinIva depende solo de incluyenIva
+    [regimen, porTipo, conRfc, definitivo, ivaGastosP, incluyenIva],
   );
 
   return (
@@ -194,10 +198,24 @@ export function CalculadoraDeclaracion() {
       ) : (
         <div className="mt-5 grid gap-6 md:grid-cols-2">
           <div className="space-y-4">
+            <Segmentado
+              label="¿Tus cantidades ya incluyen IVA?"
+              modo="fila"
+              value={incluyenIva ? 'si' : 'no'}
+              onChange={(v) => setIncluyenIva(v === 'si')}
+              options={[
+                { value: 'si', label: 'Sí, incluyen IVA' },
+                { value: 'no', label: 'No, son sin IVA' },
+              ]}
+            />
+            <p className="-mt-2 text-xs text-text-soft">
+              Lo que muestra la app como ganancias o ventas del mes casi siempre ya incluye IVA. Si no estás seguro,
+              revisa tu constancia mensual de retenciones.
+            </p>
             {TIPOS_PLATAFORMA.map((t) => (
               <Input
                 key={t.valor}
-                label={`${t.texto} (sin IVA)`}
+                label={`${t.texto} (${incluyenIva ? 'con' : 'sin'} IVA)`}
                 prefijo="$"
                 inputMode="decimal"
                 value={porTipo[t.valor]}
