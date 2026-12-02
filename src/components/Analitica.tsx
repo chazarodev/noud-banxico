@@ -1,14 +1,25 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import {
+  CLAVE_PUBLICIDAD,
+  PIXEL_ID,
+  cargarPixel,
+  publicidadAceptada,
+  rastrear,
+  rastrearPersonalizado,
+  revocarPixel,
+} from '../lib/metaPixel';
 
 /**
  * Google Analytics 4 con Consent Mode v2.
  * - Se activa solo si existe NEXT_PUBLIC_GA_ID (G-XXXXXXX). Sin la variable no se carga nada (útil en local).
  * - Analítica habilitada por omisión (aviso informativo, como permite la LFPDPPP); si la persona elige
  *   "Rechazar", se guarda en localStorage y gtag deja de usar cookies de analítica.
- * - Publicidad siempre denegada: este sitio no hace remarketing.
+ * - Publicidad: el píxel de Meta (metaPixel.ts) solo se carga si la persona elige "Aceptar"; en Google
+ *   (gtag) la publicidad sigue denegada porque no usamos Google Ads.
  * - Registra como evento cada clic en un elemento con data-evento (p. ej. click_noud en las tarjetas de Noud XML).
  */
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -22,19 +33,36 @@ declare global {
 
 export function Analitica() {
   const [mostrarAviso, setMostrarAviso] = useState(false);
+  const pathname = usePathname();
+  const primeraRuta = useRef(true);
+
+  // PageView del píxel en cada cambio de ruta (la primera la envía cargarPixel()).
+  useEffect(() => {
+    if (primeraRuta.current) {
+      primeraRuta.current = false;
+      return;
+    }
+    rastrear('PageView');
+  }, [pathname]);
 
   useEffect(() => {
-    if (!GA_ID) return;
+    if (!GA_ID && !PIXEL_ID) return;
     try {
-      setMostrarAviso(!localStorage.getItem(CLAVE));
+      // Se vuelve a preguntar a quien solo había decidido sobre analítica, ahora que hay píxel.
+      const faltaAnalitica = GA_ID && !localStorage.getItem(CLAVE);
+      const faltaPublicidad = PIXEL_ID && !localStorage.getItem(CLAVE_PUBLICIDAD);
+      setMostrarAviso(Boolean(faltaAnalitica || faltaPublicidad));
     } catch {
       /* navegación privada sin almacenamiento: no se muestra el aviso */
     }
+    if (publicidadAceptada()) cargarPixel();
 
     // Eventos de clic declarados en el HTML: <a data-evento="click_noud" data-ubicacion="...">
     const alClic = (e: MouseEvent) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>('[data-evento]');
-      if (!el || !window.gtag) return;
+      if (!el) return;
+      if (el.dataset.evento === 'click_noud') rastrearPersonalizado('ClickNoud', { ubicacion: el.dataset.ubicacion });
+      if (!window.gtag) return;
       const href = el.getAttribute('href') ?? '';
       let campana: string | undefined;
       try {
@@ -51,18 +79,23 @@ export function Analitica() {
     return () => document.removeEventListener('click', alClic);
   }, []);
 
-  if (!GA_ID) return null;
+  if (!GA_ID && !PIXEL_ID) return null;
 
   const decidir = (decision: 'aceptada' | 'rechazada') => {
     try {
       localStorage.setItem(CLAVE, decision);
+      if (PIXEL_ID) localStorage.setItem(CLAVE_PUBLICIDAD, decision);
     } catch {}
     window.gtag?.('consent', 'update', { analytics_storage: decision === 'aceptada' ? 'granted' : 'denied' });
+    if (decision === 'aceptada') cargarPixel();
+    else revocarPixel();
     setMostrarAviso(false);
   };
 
   return (
     <>
+      {GA_ID && (
+        <>
       <Script id="ga-consentimiento" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -77,6 +110,8 @@ gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        </>
+      )}
 
       {mostrarAviso && (
         <div
@@ -86,7 +121,20 @@ gtag('config', '${GA_ID}');`}
         >
           {/* En el celular es una sola franja (texto corto + botones) para no tapar el resultado. */}
           <p className="text-text">
-            Usamos cookies de Google Analytics<span className="hidden sm:inline"> para saber qué páginas son útiles</span>. No las usamos para publicidad.
+            {PIXEL_ID ? (
+              <>
+                Usamos cookies de analítica y de Meta
+                <span className="hidden sm:inline">
+                  {' '}
+                  para saber qué páginas son útiles y para medir y mostrar anuncios de Noud XML
+                </span>
+                .
+              </>
+            ) : (
+              <>
+                Usamos cookies de Google Analytics<span className="hidden sm:inline"> para saber qué páginas son útiles</span>. No las usamos para publicidad.
+              </>
+            )}
             {process.env.NEXT_PUBLIC_PRIVACIDAD_URL && (
               <>
                 {' '}
@@ -110,7 +158,7 @@ gtag('config', '${GA_ID}');`}
               onClick={() => decidir('aceptada')}
               className="rounded-lg bg-brand px-2.5 py-1.5 font-medium text-on-brand hover:bg-brand-hover sm:rounded-xl sm:px-3"
             >
-              Entendido
+              Aceptar
             </button>
           </div>
         </div>
