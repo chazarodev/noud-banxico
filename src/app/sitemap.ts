@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url('/verificador-tipo-cambio-cfdi'), changeFrequency: 'monthly', priority: 0.8 },
     { url: url('/calculadora-iva-retenciones'), changeFrequency: 'monthly', priority: 0.9 },
     { url: url('/calculadora-declaracion-mensual'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: url('/inflacion-de-tu-producto'), changeFrequency: 'monthly', priority: 0.8 },
     { url: url('/calculadora-actualizacion-recargos'), changeFrequency: 'monthly', priority: 0.8 },
     { url: url('/calculadora-aguinaldo'), changeFrequency: 'monthly', priority: 0.9 },
     { url: url('/calculadora-isr-salarios'), changeFrequency: 'monthly', priority: 0.8 },

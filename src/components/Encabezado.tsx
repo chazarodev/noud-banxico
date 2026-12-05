@@ -26,6 +26,7 @@ const HERRAMIENTAS = [
   { href: '/calculadora-isr-salarios', texto: 'ISR por sueldos y salarios' },
   { href: '/calculadora-iva-retenciones', texto: 'IVA y retenciones al facturar' },
   { href: '/calculadora-declaracion-mensual', texto: 'Declaración mensual: RESICO y apps' },
+  { href: '/inflacion-de-tu-producto', texto: '¿Cuánto debería costar tu gansito?' },
   { href: '/calculadora-actualizacion-recargos', texto: 'Actualización y recargos SAT' },
   { href: '/convertidor-dolares-pesos', texto: 'Convertidor de dólares a pesos' },
   { href: '/verificador-tipo-cambio-cfdi', texto: 'Verificador de tipo de cambio en CFDI' },

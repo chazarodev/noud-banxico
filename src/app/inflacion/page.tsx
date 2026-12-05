@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CalculadoraInflacion } from '@/components/CalculadoraInflacion';
 import { Fuente } from '@/components/Fuente';
 import { TarjetaNoud } from '@/components/TarjetaNoud';
@@ -69,6 +70,13 @@ export default async function InflacionPage() {
       <p className="mb-4 mt-1 text-sm text-text-soft">Actualiza cualquier cantidad con la inflación entre dos meses.</p>
       <CalculadoraInflacion indice={d.indice} />
       <Fuente serieId="SP1" />
+      <p className="mt-4 text-sm text-text-soft">
+        ¿Recuerdas cuánto costaba algo en otro año?{' '}
+        <Link href="/inflacion-de-tu-producto" className="font-medium text-brand-ink underline underline-offset-2">
+          Calcula cuánto debería costar hoy tu gansito
+        </Link>
+        .
+      </p>
 
       <section className="mt-10 max-w-3xl space-y-3 text-sm text-text-soft">
         <h2 className="text-xl font-semibold text-text">General y subyacente: ¿cuál es la diferencia?</h2>

@@ -71,6 +71,9 @@ export function PiePagina() {
               <Link href="/calculadora-declaracion-mensual" className="hover:text-text">Declaración mensual: RESICO y apps</Link>
             </li>
             <li>
+              <Link href="/inflacion-de-tu-producto" className="hover:text-text">Inflación de tu producto</Link>
+            </li>
+            <li>
               <Link href="/calculadora-actualizacion-recargos" className="hover:text-text">Actualización y recargos SAT</Link>
             </li>
             <li>
