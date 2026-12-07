@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   CLAVE_PUBLICIDAD,
   PIXEL_ID,
@@ -31,8 +31,27 @@ declare global {
   }
 }
 
+const sinSuscripcion = () => () => {};
+
+/** ¿Falta que la persona decida? Se lee de localStorage solo en el cliente. */
+function faltaDecision() {
+  if (!GA_ID && !PIXEL_ID) return false;
+  try {
+    // Se vuelve a preguntar a quien solo había decidido sobre analítica, ahora que hay píxel.
+    const faltaAnalitica = GA_ID && !localStorage.getItem(CLAVE);
+    const faltaPublicidad = PIXEL_ID && !localStorage.getItem(CLAVE_PUBLICIDAD);
+    return Boolean(faltaAnalitica || faltaPublicidad);
+  } catch {
+    /* navegación privada sin almacenamiento: no se muestra el aviso */
+    return false;
+  }
+}
+
 export function Analitica() {
-  const [mostrarAviso, setMostrarAviso] = useState(false);
+  // En el servidor y en la hidratación no se muestra; ya en el cliente se consulta localStorage.
+  const faltaDecidir = useSyncExternalStore(sinSuscripcion, faltaDecision, () => false);
+  const [decidido, setDecidido] = useState(false);
+  const mostrarAviso = faltaDecidir && !decidido;
   const pathname = usePathname();
   const primeraRuta = useRef(true);
 
@@ -47,14 +66,6 @@ export function Analitica() {
 
   useEffect(() => {
     if (!GA_ID && !PIXEL_ID) return;
-    try {
-      // Se vuelve a preguntar a quien solo había decidido sobre analítica, ahora que hay píxel.
-      const faltaAnalitica = GA_ID && !localStorage.getItem(CLAVE);
-      const faltaPublicidad = PIXEL_ID && !localStorage.getItem(CLAVE_PUBLICIDAD);
-      setMostrarAviso(Boolean(faltaAnalitica || faltaPublicidad));
-    } catch {
-      /* navegación privada sin almacenamiento: no se muestra el aviso */
-    }
     if (publicidadAceptada()) cargarPixel();
 
     // Eventos de clic declarados en el HTML: <a data-evento="click_noud" data-ubicacion="...">
@@ -89,7 +100,7 @@ export function Analitica() {
     window.gtag?.('consent', 'update', { analytics_storage: decision === 'aceptada' ? 'granted' : 'denied' });
     if (decision === 'aceptada') cargarPixel();
     else revocarPixel();
-    setMostrarAviso(false);
+    setDecidido(true);
   };
 
   return (

@@ -1,14 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
 
 /** Interruptor claro/oscuro (mismo patrón que Noud XML). Requiere <ThemeProvider attribute="data-theme">. */
+const sinSuscripcion = () => () => {};
+
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [montado, setMontado] = useState(false);
-  useEffect(() => setMontado(true), []);
+  // false en el servidor y durante la hidratación; true ya montado en el cliente.
+  const montado = useSyncExternalStore(sinSuscripcion, () => true, () => false);
 
   // Antes de montar no se conoce el tema: hueco del mismo tamaño (sin salto ni error de hidratación).
   if (!montado) return <span className="h-10 w-10" aria-hidden />;
