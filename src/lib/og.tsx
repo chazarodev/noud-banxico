@@ -5,6 +5,9 @@ import { ImageResponse } from 'next/og';
 export const tamanoOg = { width: 1200, height: 630 };
 export const tipoOg = 'image/png';
 
+// Colores de serie del modo claro (los mismos de --serie-1..4 en globals.css y de las gráficas).
+export const coloresOg = { verde: '#1f9a63', terracota: '#d9663f', indigo: '#5d5abf', ocre: '#ae8210' };
+
 export type CifraOg = { etiqueta: string; valor: string; color: string };
 type Datos = { etiqueta: string; titulo: string; valor?: string; detalle?: string; cifras?: CifraOg[] };
 
