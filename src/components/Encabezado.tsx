@@ -38,7 +38,12 @@ function Desplegable({ titulo, items }: { titulo: string; items: { href: string;
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  useEffect(() => setAbierto(false), [pathname]);
+  // Al navegar se cierra (ajuste durante el render, sin efecto).
+  const [rutaPrevia, setRutaPrevia] = useState(pathname);
+  if (pathname !== rutaPrevia) {
+    setRutaPrevia(pathname);
+    setAbierto(false);
+  }
   useEffect(() => {
     if (!abierto) return;
     const cerrar = (e: MouseEvent) => {
@@ -79,7 +84,11 @@ function Desplegable({ titulo, items }: { titulo: string; items: { href: string;
 export function Encabezado() {
   const [movilAbierto, setMovilAbierto] = useState(false);
   const pathname = usePathname();
-  useEffect(() => setMovilAbierto(false), [pathname]);
+  const [rutaPrevia, setRutaPrevia] = useState(pathname);
+  if (pathname !== rutaPrevia) {
+    setRutaPrevia(pathname);
+    setMovilAbierto(false);
+  }
   // Con el menú móvil abierto, la página de fondo no se desplaza: solo el menú.
   useEffect(() => {
     if (!movilAbierto) return;
