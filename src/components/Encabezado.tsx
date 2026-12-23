@@ -104,8 +104,9 @@ export function Encabezado() {
       <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Indicadores Noud XML, inicio">
           <NoudMark />
-          <span className="whitespace-nowrap font-semibold text-text">
-            Noud <span className="font-normal text-text-soft">· Indicadores</span>
+          <span className="whitespace-nowrap text-text">
+            <span className="font-display text-xl font-semibold leading-none">noudxml</span>{' '}
+            <span className="text-text-soft">· Indicadores</span>
           </span>
         </Link>
 
@@ -127,7 +128,7 @@ export function Encabezado() {
             href={enlaceNoud('encabezado', 'boton-registro')}
             data-evento="click_noud"
             data-ubicacion="encabezado"
-            className="hidden whitespace-nowrap rounded-xl bg-brand px-3.5 py-2 font-medium text-on-brand hover:bg-brand-hover sm:inline-block"
+            className="hidden whitespace-nowrap rounded-full bg-cta px-3.5 py-2 font-medium text-on-cta hover:bg-cta-hover sm:inline-block"
           >
             Crear cuenta gratis
           </a>
@@ -173,7 +174,7 @@ export function Encabezado() {
               href={enlaceNoud('menu-movil', 'boton-registro')}
               data-evento="click_noud"
               data-ubicacion="menu-movil"
-              className="block rounded-xl bg-brand px-4 py-2.5 text-center font-medium text-on-brand hover:bg-brand-hover"
+              className="block rounded-full bg-cta px-4 py-2.5 text-center font-medium text-on-cta hover:bg-cta-hover"
             >
               Crear cuenta gratis
             </a>

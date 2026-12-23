@@ -9,7 +9,7 @@ export function PiePagina() {
         <div>
           <div className="flex items-center gap-2">
             <NoudMark className="h-6 w-6" />
-            <span className="font-semibold text-text">Noud XML</span>
+            <span className="font-display text-lg font-semibold leading-none text-text">noudxml</span>
           </div>
           <p className="mt-3 text-text-soft">
             Auxiliar contable que convierte tus XML de CFDI en papeles de trabajo: cuentas por pagar y cobrar,

@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
 // Plantilla de las imágenes para compartir (Open Graph): 1200×630, colores de Noud XML.
@@ -8,10 +10,19 @@ export const tipoOg = 'image/png';
 // Colores de serie del modo claro (los mismos de --serie-1..4 en globals.css y de las gráficas).
 export const coloresOg = { verde: '#1f9a63', terracota: '#d9663f', indigo: '#5d5abf', ocre: '#ae8210' };
 
+// Tipografías de la guía de marca. Satori no lee las de next/font: necesita los archivos .woff.
+const leerFuente = (archivo: string) => readFile(join(process.cwd(), 'src/assets/fonts', archivo));
+const fuentes = Promise.all([
+  leerFuente('fraunces-latin-600-normal.woff'),
+  leerFuente('inter-latin-400-normal.woff'),
+  leerFuente('inter-latin-600-normal.woff'),
+]);
+
 export type CifraOg = { etiqueta: string; valor: string; color: string };
 type Datos = { etiqueta: string; titulo: string; valor?: string; detalle?: string; cifras?: CifraOg[] };
 
-export function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Datos) {
+export async function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Datos) {
+  const [fraunces, inter, interSemiBold] = await fuentes;
   return new ImageResponse(
     (
       <div
@@ -24,7 +35,7 @@ export function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Datos) {
           padding: '64px 72px',
           background: '#FAF9F6',
           color: '#1F2147',
-          fontFamily: 'sans-serif',
+          fontFamily: 'Inter',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -34,15 +45,16 @@ export function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Datos) {
             <circle cx="50" cy="50" r="9.5" fill="#80BFA2" />
             <circle cx="32" cy="14" r="10" fill="#5D5ABF" />
           </svg>
-          <div style={{ display: 'flex', fontSize: 30, fontWeight: 700 }}>
-            Noud<span style={{ fontWeight: 400, color: '#5C608A', marginLeft: 10 }}>· Indicadores</span>
+          <div style={{ display: 'flex', alignItems: 'center', fontSize: 30 }}>
+            <span style={{ fontFamily: 'Fraunces', fontWeight: 600, fontSize: 42 }}>noudxml</span>
+            <span style={{ color: '#5C608A', marginLeft: 12, marginTop: 4 }}>· Indicadores</span>
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 28, color: '#2F6B4F', fontWeight: 600 }}>{etiqueta}</div>
-          <div style={{ display: 'flex', fontSize: valor ? 52 : 68, fontWeight: 700, lineHeight: 1.1, marginTop: 8 }}>{titulo}</div>
-          {valor && <div style={{ display: 'flex', fontSize: 120, fontWeight: 800, marginTop: 12 }}>{valor}</div>}
+          <div style={{ display: 'flex', fontFamily: 'Fraunces', fontSize: valor ? 52 : 68, fontWeight: 600, lineHeight: 1.1, marginTop: 8 }}>{titulo}</div>
+          {valor && <div style={{ display: 'flex', fontSize: 120, fontWeight: 600, marginTop: 12 }}>{valor}</div>}
           {detalle && <div style={{ display: 'flex', fontSize: 30, color: '#5C608A', marginTop: 12 }}>{detalle}</div>}
           {cifras && cifras.length > 0 && (
             <div style={{ display: 'flex', gap: 20, marginTop: 28 }}>
@@ -61,7 +73,7 @@ export function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Datos) {
                   }}
                 >
                   <div style={{ display: 'flex', fontSize: 24, color: '#5C608A' }}>{c.etiqueta}</div>
-                  <div style={{ display: 'flex', fontSize: 46, fontWeight: 800, marginTop: 6 }}>{c.valor}</div>
+                  <div style={{ display: 'flex', fontSize: 46, fontWeight: 600, marginTop: 6 }}>{c.valor}</div>
                 </div>
               ))}
             </div>
@@ -76,6 +88,13 @@ export function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Datos) {
         </div>
       </div>
     ),
-    tamanoOg,
+    {
+      ...tamanoOg,
+      fonts: [
+        { name: 'Fraunces', data: fraunces, weight: 600, style: 'normal' },
+        { name: 'Inter', data: inter, weight: 400, style: 'normal' },
+        { name: 'Inter', data: interSemiBold, weight: 600, style: 'normal' },
+      ],
+    },
   );
 }

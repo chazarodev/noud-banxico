@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Fraunces, Inter } from 'next/font/google';
 import { Analitica } from '@/components/Analitica';
 import { Encabezado } from '@/components/Encabezado';
 import { PiePagina } from '@/components/PiePagina';
@@ -9,6 +9,8 @@ import './globals.css';
 
 // Inter, la misma tipografía de Noud XML. next/font la sirve desde tu dominio (sin llamar a Google en cada visita).
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
+// Fraunces: la serif de la guía de marca, solo para el logotipo «noudxml» y los títulos.
+const fraunces = Fraunces({ subsets: ['latin'], weight: '600', display: 'swap', variable: '--font-fraunces' });
 
 export const metadata: Metadata = {
   // Solo el origen: Next.js agrega el basePath (/indicadores) a las imágenes de metadatos.
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-MX" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="es-MX" className={fraunces.variable} suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${inter.className} min-h-screen bg-bg text-text antialiased`}>
         <Proveedores>
           <Encabezado />
