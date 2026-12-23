@@ -22,7 +22,7 @@ export function TarjetaNoud({ titulo, texto, cta = 'Crear cuenta gratis', campan
           href={enlaceNoud(campana, ubicacion)}
           data-evento="click_noud"
           data-ubicacion={ubicacion}
-          className="mt-4 inline-block rounded-xl bg-brand px-4 py-2 text-sm font-medium text-on-brand hover:bg-brand-hover"
+          className="mt-4 inline-block rounded-full bg-cta px-4 py-2 text-sm font-medium text-on-cta hover:bg-cta-hover"
         >
           {cta}
         </a>

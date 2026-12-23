@@ -7,10 +7,11 @@
 
   /* Typography */
   --font-sans: "Inter", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif; /* guía de marca: Fraunces 600 en logotipo y títulos */
 
   /* 🌟 IDENTIDAD (sin cambios) */
   --color-brand: #80BFA2;
-  --color-brand-dark: #4A8C6F;
+  --color-brand-dark: #2F6B52;   /* «Bosque» de la guía de marca (antes #4A8C6F) */
   --color-brand-light: #EFF7F3;
 
   /* NUEVO: roles de la marca que antes se resolvían con colores fijos */
@@ -22,6 +23,14 @@
   --color-terracotta: #F29877;
   --color-sand: #F2D091;
   --color-sky: #A6E3E9;
+
+  /* Llamada a la acción principal: miel con texto índigo (guía de marca). Igual en ambos temas. */
+  --color-cta: #F2D091;
+  --color-cta-hover: #EDC57A;
+  --color-on-cta: #1F2147;
+
+  /* Arco del ícono: pizarra en día, marfil en noche (versiones de color de la guía) */
+  --color-logo-arc: #5C608A;
 
   /* Backgrounds */
   --color-bg: #FAF9F6;
@@ -120,21 +129,22 @@
   --color-bg-sidebar-top: #0F1022;
   --color-bg-sidebar-bottom: #0F1B1E;  /* eco del lino verdoso del tema claro */
 
-  --color-text: #ECEBF5;
+  --color-text: #F4F1EA;            /* «Marfil» de la guía (antes #ECEBF5) */
+  --color-logo-arc: #F4F1EA;
   --color-text-soft: #A4A8CC;
 
   --color-border: rgba(236, 235, 245, 0.09);
   --color-border-strong: rgba(236, 235, 245, 0.20);
   --color-border-hover: rgba(128, 191, 162, 0.35);
 
-  --color-info: #9A98F5;               /* #5D5ABF sobre oscuro daba 3:1 */
+  --color-info: #B9B7FA;               /* «Lavanda raíz» de la guía (antes #9A98F5); #5D5ABF sobre oscuro daba 3:1 */
   --color-warning-soft: rgba(242, 208, 145, 0.16);
   --color-danger-soft: rgba(242, 152, 119, 0.16);
-  --color-info-soft: rgba(154, 152, 245, 0.16);
+  --color-info-soft: rgba(185, 183, 250, 0.16);
   --color-draft-soft: rgba(164, 168, 204, 0.14);
   --color-warning-ink: #F2D091;
   --color-danger-ink: #F6A58A;
-  --color-info-ink: #A5A3F7;
+  --color-info-ink: #B9B7FA;
 
   --chart-billed: #5FBF8C;
   --chart-paid: #8EC5F0;               /* #27373b era invisible (1.4:1) */
