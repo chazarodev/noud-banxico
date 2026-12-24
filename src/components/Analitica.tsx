@@ -128,10 +128,11 @@ gtag('config', '${GA_ID}');`}
         <div
           role="region"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-2 bottom-2 z-40 mx-auto flex max-w-xl items-center gap-3 rounded-xl border border-border bg-card px-3 py-2 text-xs shadow-lg sm:inset-x-auto sm:bottom-3 sm:right-4 sm:block sm:rounded-2xl sm:p-4 sm:text-sm"
+          className="fixed inset-x-2 bottom-2 z-40 mx-auto flex max-w-xl items-center gap-3 rounded-xl border border-on-cta/15 bg-cta px-3 py-2 text-xs text-on-cta shadow-lg sm:inset-x-auto sm:bottom-3 sm:right-4 sm:block sm:rounded-2xl sm:p-4 sm:text-sm"
         >
+          {/* Fondo miel e índigo fijos en ambos temas: «Aceptar» va en índigo para distinguirse del fondo. */}
           {/* En el celular es una sola franja (texto corto + botones) para no tapar el resultado. */}
-          <p className="text-text">
+          <p>
             {PIXEL_ID ? (
               <>
                 Usamos cookies de analítica y de Meta
@@ -160,14 +161,14 @@ gtag('config', '${GA_ID}');`}
             <button
               type="button"
               onClick={() => decidir('rechazada')}
-              className="rounded-lg px-2 py-1.5 text-text-soft hover:bg-soft hover:text-text sm:rounded-xl sm:px-3"
+              className="rounded-lg border border-on-cta/40 px-2 py-1.5 font-medium hover:bg-cta-hover sm:rounded-xl sm:px-3"
             >
               Rechazar
             </button>
             <button
               type="button"
               onClick={() => decidir('aceptada')}
-              className="rounded-lg bg-brand px-2.5 py-1.5 font-medium text-on-brand hover:bg-brand-hover sm:rounded-xl sm:px-3"
+              className="rounded-lg border border-on-cta bg-on-cta px-2.5 py-1.5 font-medium text-cta hover:bg-on-cta/90 sm:rounded-xl sm:px-3"
             >
               Aceptar
             </button>
