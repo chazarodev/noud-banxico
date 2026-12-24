@@ -17,6 +17,7 @@ type Fbq = ((...args: unknown[]) => void) & {
   loaded: boolean;
   version: string;
   disablePushState?: boolean;
+  allowDuplicatePageViews?: boolean;
 };
 
 declare global {
@@ -48,6 +49,8 @@ export function cargarPixel() {
   fbq.version = '2.0';
   fbq.queue = [];
   fbq.disablePushState = true;
+  // Sin esto fbevents.js descarta todo PageView después del primero, y los cambios de ruta no se cuentan.
+  fbq.allowDuplicatePageViews = true;
   window.fbq = fbq;
   window._fbq = fbq;
 
