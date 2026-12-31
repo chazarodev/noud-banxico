@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { NoudMark } from '@/components/NoudMark';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { LECTOR, VENTA_VISIBLE } from '@/lib/lector/producto';
 import { NOUD, conUtm, enlaceNoud } from '@/lib/sitio';
 
 // Rutas internas (next/link agrega /indicadores solo). Agrega aquí cada página nueva.
@@ -30,6 +31,7 @@ const HERRAMIENTAS = [
   { href: '/calculadora-actualizacion-recargos', texto: 'Actualización y recargos SAT' },
   { href: '/convertidor-dolares-pesos', texto: 'Convertidor de dólares a pesos' },
   { href: '/verificador-tipo-cambio-cfdi', texto: 'Verificador de tipo de cambio en CFDI' },
+  ...(VENTA_VISIBLE ? [{ href: LECTOR.ruta, texto: 'Lector de XML a Excel' }] : []),
 ];
 
 /** Menú desplegable de escritorio. Se cierra al hacer clic fuera o al navegar. */
