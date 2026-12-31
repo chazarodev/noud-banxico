@@ -3,6 +3,7 @@ import { SERIES } from '@/lib/banxico/series';
 import { datosTipoDeCambio } from '@/lib/banxico/tipo-de-cambio';
 import { datosUdis } from '@/lib/banxico/udis';
 import { MONEDAS } from '@/lib/banxico/monedas';
+import { LECTOR, VENTA_VISIBLE } from '@/lib/lector/producto';
 import { url } from '@/lib/sitio';
 
 // Se sirve en /indicadores/sitemap.xml. Está declarado en el robots.ts de Noud XML.
@@ -29,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'yearly' as const,
       priority: 0.4,
     })),
+    ...(VENTA_VISIBLE ? [{ url: url(LECTOR.ruta), changeFrequency: 'monthly' as const, priority: 0.9 }] : []),
     { url: url('/verificador-tipo-cambio-cfdi'), changeFrequency: 'monthly', priority: 0.8 },
     { url: url('/calculadora-iva-retenciones'), changeFrequency: 'monthly', priority: 0.9 },
     { url: url('/calculadora-declaracion-mensual'), changeFrequency: 'monthly', priority: 0.9 },

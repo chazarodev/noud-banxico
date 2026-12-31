@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { NoudMark } from '@/components/NoudMark';
+import { LECTOR, VENTA_VISIBLE } from '@/lib/lector/producto';
 import { NOUD, conUtm, enlaceNoud } from '@/lib/sitio';
 
 export function PiePagina() {
@@ -85,6 +86,9 @@ export function PiePagina() {
         <div>
           <p className="font-semibold text-text">Noud XML</p>
           <ul className="mt-3 space-y-2 text-text-soft">
+            {VENTA_VISIBLE && (
+              <li><Link href={LECTOR.ruta} className="hover:text-text">Lector de XML a Excel</Link></li>
+            )}
             <li><a href={conUtm(NOUD.inicio, 'pie', 'inicio')} className="hover:text-text">Inicio</a></li>
             <li><a href={conUtm(NOUD.planes, 'pie', 'planes')} className="hover:text-text">Planes</a></li>
             <li><a href={NOUD.login} className="hover:text-text">Iniciar sesión</a></li>

@@ -19,9 +19,9 @@ const fuentes = Promise.all([
 ]);
 
 export type CifraOg = { etiqueta: string; valor: string; color: string };
-type Datos = { etiqueta: string; titulo: string; valor?: string; detalle?: string; cifras?: CifraOg[] };
+type Datos = { etiqueta: string; titulo: string; valor?: string; detalle?: string; cifras?: CifraOg[]; sello?: string };
 
-export async function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Datos) {
+export async function imagenOg({ etiqueta, titulo, valor, detalle, cifras, sello = 'Datos oficiales de Banxico' }: Datos) {
   const [fraunces, inter, interSemiBold] = await fuentes;
   return new ImageResponse(
     (
@@ -83,7 +83,7 @@ export async function imagenOg({ etiqueta, titulo, valor, detalle, cifras }: Dat
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 24, color: '#5C608A' }}>
           <div style={{ display: 'flex' }}>noudxml.com/indicadores</div>
           <div style={{ display: 'flex', background: '#80BFA2', color: '#1F2147', padding: '10px 22px', borderRadius: 16, fontWeight: 600 }}>
-            Datos oficiales de Banxico
+            {sello}
           </div>
         </div>
       </div>

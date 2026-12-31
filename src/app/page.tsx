@@ -9,6 +9,7 @@ import { SALARIO_MINIMO, UMA } from '@/lib/fiscal/referencias';
 import { fechaCorta, fechaLarga, hoyCDMX, mesLargo } from '@/lib/banxico/parse';
 import { SERIES, formatoValor } from '@/lib/banxico/series';
 import { datosTipoDeCambio, vistaDelDia } from '@/lib/banxico/tipo-de-cambio';
+import { LECTOR, VENTA_VISIBLE } from '@/lib/lector/producto';
 import { url } from '@/lib/sitio';
 
 // Se regenera cada hora; los datos tienen su propia caché (6 h y 24 h).
@@ -243,6 +244,18 @@ export default async function Portada() {
             </p>
             <p className="mt-3 text-sm font-medium text-brand-ink">Calcular →</p>
           </Link>
+          {VENTA_VISIBLE && (
+            <Link
+              href={LECTOR.ruta}
+              className="rounded-2xl border border-cta bg-warning-soft p-5 shadow-sm transition hover:shadow-md"
+            >
+              <p className="font-semibold text-text">Lector de XML a Excel</p>
+              <p className="mt-1 text-sm text-text-soft">
+                Programa para Windows que ordena tus facturas, nómina y pagos en un Excel. ${LECTOR.precio} en un solo pago.
+              </p>
+              <p className="mt-3 text-sm font-medium text-brand-ink">Conocer el programa →</p>
+            </Link>
+          )}
         </div>
       </section>
 
