@@ -18,7 +18,7 @@ import { url } from '@/lib/sitio';
 export const metadata: Metadata = {
   title: 'Lector de XML del SAT a Excel para Windows',
   description:
-    'Convierte tus XML de CFDI en un Excel ordenado: ingresos, egresos, nómina, pagos y relaciones entre facturas. Programa para Windows, sin internet. $49 en un solo pago.',
+    'Convierte tus XML de CFDI en un Excel ordenado: ingresos, egresos, nómina, pagos, Carta Porte y relaciones entre facturas. Programa para Windows, sin internet. $49 en un solo pago.',
   alternates: { canonical: url(LECTOR.ruta) },
 };
 
@@ -48,7 +48,7 @@ const VENTAJAS = [
 const PREGUNTAS = [
   {
     pregunta: '¿Qué necesito para usarlo?',
-    respuesta: 'Una computadora con Windows 10 u 11. No funciona en Mac ni en celular, pero puedes comprarlo desde tu celular: te mandamos el enlace por correo para abrirlo en tu computadora.',
+    respuesta: 'Una computadora con Windows 10 u 11 y Microsoft Edge WebView2, que Windows 11 ya incluye y casi todos los equipos con Windows 10 también. No funciona en Mac ni en celular, pero puedes comprarlo desde tu celular: te mandamos el enlace por correo para abrirlo en tu computadora.',
   },
   {
     pregunta: '¿Es una suscripción?',
@@ -60,7 +60,7 @@ const PREGUNTAS = [
   },
   {
     pregunta: '¿Qué XML no lee?',
-    respuesta: 'Los CFDI versión 3.3, salvo los de nómina, y los de traslado con Carta Porte. El programa los lista aparte con el motivo. Un XML tampoco dice si la factura fue cancelada, así que eso debes revisarlo en el SAT.',
+    respuesta: 'Los CFDI versión 3.3, salvo los de nómina, y los de traslado que no traen Carta Porte. El programa los lista aparte con el motivo. Un XML tampoco dice si la factura fue cancelada, así que eso debes revisarlo en el SAT.',
   },
   {
     pregunta: '¿Puedo pedir factura?',
@@ -158,8 +158,9 @@ export default async function LectorPage({ searchParams }: PageProps<'/lector-xm
       <section className="mt-16">
         <h2 className="text-2xl font-semibold text-text">Escoge la información de cada hoja</h2>
         <p className="mt-2 max-w-3xl text-text-soft">
-          Ingresos, egresos, nómina, pagos, relaciones y conceptos. Puedes agregar impuestos por tasa, retenciones,
-          método de pago, saldo y más.
+          Ingresos, egresos, nómina, pagos, relaciones y conceptos, con impuestos por tasa, retenciones, método de pago
+          y saldo. Si mueves mercancía, la hoja de Carta Porte trae cada viaje con su origen, destino, carga, placas y
+          operador, y otra detalla las mercancías.
         </p>
         <div className="mt-6">
           <Captura src={ingresosClaro} alt="Selección de columnas de la hoja de ingresos en Noud Lector" />
